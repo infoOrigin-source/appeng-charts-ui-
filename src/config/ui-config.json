@@ -1,0 +1,526 @@
+{
+  "app": {
+    "title": "Defect Management",
+    "subtitle": "Smart Defect Control Center",
+    "logo": {
+      "icon": "shield",
+      "color": "#6366F1"
+    },
+    "favicon": null
+  },
+
+  "theme": {
+    "accent":         "#6366F1",
+    "accentHover":    "#4F46E5",
+    "accentLight":    "#EEF2FF",
+    "accentFg":       "#FFFFFF",
+    "bg":             "#F4F6FB",
+    "surface":        "#FFFFFF",
+    "surfaceSubtle":  "#F8FAFC",
+    "surfaceMuted":   "#F1F5F9",
+    "border":         "#E2E8F0",
+    "borderLight":    "#F1F5F9",
+    "textPrimary":    "#0F172A",
+    "textSecondary":  "#334155",
+    "textMuted":      "#94A3B8",
+    "success":        "#10B981",
+    "warning":        "#F59E0B",
+    "danger":         "#EF4444",
+    "dangerLight":    "#FEF2F2",
+    "radius": {
+      "xs": "4px", "sm": "6px", "md": "10px",
+      "lg": "16px", "xl": "24px", "full": "9999px"
+    },
+    "shadow": {
+      "xs": "0 1px 2px rgba(0,0,0,0.04)",
+      "sm": "0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04)",
+      "md": "0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04)",
+      "lg": "0 10px 15px rgba(0,0,0,0.06), 0 4px 6px rgba(0,0,0,0.04)",
+      "xl": "0 20px 25px rgba(0,0,0,0.08), 0 10px 10px rgba(0,0,0,0.03)"
+    }
+  },
+
+  "header": {
+    "showLogo":     true,
+    "showSubtitle": true,
+    "sticky":       true,
+    "actions": [
+      {
+        "id":      "add-defect",
+        "label":   "Add Defect",
+        "icon":    "plus",
+        "variant": "primary"
+      }
+    ],
+    "statsBar": {
+      "visible": true,
+      "label":   "{filtered} / {total} defects"
+    }
+  },
+
+  "commandBar": {
+    "tools": [
+      {
+        "id":    "analytics",
+        "label": "Visual Analytics",
+        "icon":  "grid",
+        "defaultOn": true
+      },
+      {
+        "id":    "filters",
+        "label": "Filters",
+        "icon":  "filter",
+        "defaultOn": false,
+        "showBadge": true
+      }
+    ]
+  },
+
+  "table": {
+    "emptyStateLabel": "No defects match the current filters",
+    "clickRowLabel":   "Click to view timeline",
+    "columns": [
+      {
+        "key":      "id",
+        "label":    "ID",
+        "sortable": true,
+        "width":    90,
+        "renderer": "mono"
+      },
+      {
+        "key":      "title",
+        "label":    "Defect Title",
+        "sortable": true,
+        "minWidth": 260,
+        "renderer": "bold-truncate"
+      },
+      {
+        "key":      "assignee",
+        "label":    "Assigned",
+        "sortable": true,
+        "maxWidth": 130,
+        "renderer": "truncate"
+      },
+      {
+        "key":      "status",
+        "label":    "Status",
+        "sortable": true,
+        "renderer": "status-badge"
+      },
+      {
+        "key":      "environment",
+        "label":    "Env",
+        "sortable": true,
+        "maxWidth": 130,
+        "renderer": "env-pill"
+      },
+      {
+        "key":      "severity",
+        "label":    "Severity",
+        "sortable": true,
+        "renderer": "severity-badge"
+      },
+      {
+        "key":      "createdBy",
+        "label":    "Added By",
+        "sortable": true,
+        "maxWidth": 120,
+        "renderer": "truncate"
+      },
+      {
+        "key":      "agingDays",
+        "label":    "Aging",
+        "sortable": true,
+        "renderer": "aging-badge"
+      },
+      {
+        "key":      "__actions",
+        "label":    "Actions",
+        "sortable": false,
+        "width":    90,
+        "renderer": "actions",
+        "actions": [
+          { "id": "edit",   "icon": "edit",   "label": "Edit",   "variant": "default" },
+          { "id": "delete", "icon": "trash",  "label": "Delete", "variant": "danger"  }
+        ]
+      }
+    ],
+    "defaultSortKey": "agingDays",
+    "defaultSortDir": "desc",
+    "pagination": {
+      "defaultPageSize":  20,
+      "pageSizeOptions":  [10, 20, 30, 50],
+      "pageSizeLabel":    "Rows per page",
+      "summaryTemplate":  "{start}–{end} of {total} defects"
+    }
+  },
+
+  "filters": [
+    {
+      "key":    "status",
+      "label":  "Status",
+      "type":   "multi-dropdown",
+      "icon":   "circle-dot",
+      "optionsKey": "status"
+    },
+    {
+      "key":    "environment",
+      "label":  "Environment",
+      "type":   "multi-dropdown",
+      "icon":   "server",
+      "optionsKey": "environment"
+    },
+    {
+      "key":    "severity",
+      "label":  "Severity",
+      "type":   "multi-dropdown",
+      "icon":   "alert-triangle",
+      "optionsKey": "severity"
+    },
+    {
+      "key":    "agingBuckets",
+      "label":  "Aging",
+      "type":   "multi-dropdown",
+      "icon":   "clock",
+      "optionsKey": "aging"
+    },
+    {
+      "key":    "defectSource",
+      "label":  "Source",
+      "type":   "multi-dropdown",
+      "icon":   "git-branch",
+      "optionsKey": "source"
+    },
+    {
+      "key":    "category",
+      "label":  "Tags",
+      "type":   "multi-dropdown",
+      "icon":   "tag",
+      "optionsKey": "category"
+    },
+    {
+      "key":    "assignee",
+      "label":  "Assigned To",
+      "type":   "multi-dropdown-dynamic",
+      "icon":   "user",
+      "dynamicField": "assignee"
+    },
+    {
+      "key":    "createdBy",
+      "label":  "Added By",
+      "type":   "multi-dropdown-dynamic",
+      "icon":   "user-plus",
+      "dynamicField": "createdBy"
+    }
+  ],
+  "filterResetLabel": "Clear {count}",
+
+  "form": {
+    "createTitle": "New Defect",
+    "editTitle":   "Edit Defect",
+    "fields": [
+      {
+        "key":         "title",
+        "label":       "Defect Title",
+        "type":        "text",
+        "required":    true,
+        "placeholder": "Brief, descriptive defect title…",
+        "maxLength":   200,
+        "autoFocusOnCreate": true,
+        "colSpan":     2
+      },
+      {
+        "key":         "description",
+        "label":       "Description",
+        "type":        "textarea",
+        "required":    true,
+        "placeholder": "Describe the defect, steps to reproduce, expected vs actual behavior…",
+        "rows":        4,
+        "colSpan":     2,
+        "aiClassify":  true
+      },
+      {
+        "key":         "severity",
+        "label":       "Severity",
+        "type":        "select",
+        "required":    true,
+        "optionsKey":  "severity",
+        "default":     "Minor Problem",
+        "colSpan":     1
+      },
+      {
+        "key":         "environment",
+        "label":       "Environment",
+        "type":        "select",
+        "required":    true,
+        "optionsKey":  "environment",
+        "default":     "QA",
+        "colSpan":     1
+      },
+      {
+        "key":         "category",
+        "label":       "Category",
+        "type":        "select",
+        "required":    true,
+        "optionsKey":  "category",
+        "default":     "App",
+        "colSpan":     1
+      },
+      {
+        "key":         "source",
+        "label":       "Source",
+        "type":        "select",
+        "required":    true,
+        "optionsKey":  "source",
+        "default":     "User Story",
+        "colSpan":     1
+      },
+      {
+        "key":         "assignee",
+        "label":       "Assignee",
+        "type":        "select",
+        "required":    false,
+        "optionsKey":  "assigneeFull",
+        "default":     "Unassigned",
+        "colSpan":     2
+      }
+    ],
+    "ai": {
+      "enabled":      true,
+      "buttonLabel":  "AI Classify",
+      "loadingLabel": "Classifying…",
+      "successToast": "AI classification applied",
+      "errorToast":   "Classification failed — fill fields manually",
+      "mockDelayMs":  1500
+    },
+    "actions": {
+      "cancel": { "label": "Cancel", "variant": "ghost" },
+      "save":   { "label": "Save Changes", "variant": "primary" },
+      "create": { "label": "Create Defect", "variant": "primary" }
+    }
+  },
+
+  "timeline": {
+    "drawerTitle":    "Defect Timeline",
+    "stagesLabel":    "Lifecycle",
+    "eventsLabel":    "History",
+    "detailsLabel":   "Details",
+    "stages": [
+      { "id": "new",       "label": "New",         "statuses": ["New"] },
+      { "id": "assigned",  "label": "Assigned",    "statuses": ["Assigned", "Open"] },
+      { "id": "progress",  "label": "In Progress", "statuses": ["Fix In-Progress", "Waiting for PR"] },
+      { "id": "testing",   "label": "Testing",     "statuses": ["In Verification", "Verification in Progress", "Ready For Testing", "Waiting for QA Review"] },
+      { "id": "closed",    "label": "Closed",      "statuses": ["Rejected"] }
+    ],
+    "detailFields": [
+      { "key": "id",          "label": "Defect ID" },
+      { "key": "environment", "label": "Environment" },
+      { "key": "priority",    "label": "Priority" },
+      { "key": "source",      "label": "Source" },
+      { "key": "category",    "label": "Category" },
+      { "key": "createdBy",   "label": "Reported By" },
+      { "key": "createdAt",   "label": "Created",   "format": "date" },
+      { "key": "updatedAt",   "label": "Updated",   "format": "date" }
+    ]
+  },
+
+  "charts": {
+    "scrollStep":      420,
+    "maxAssigneeRows": 6,
+    "maxCreatorRows":  6,
+    "attentionThresholds": {
+      "crash": 3,
+      "major": 7,
+      "stale": 90
+    },
+    "cards": [
+      {
+        "id":       "workflow",
+        "title":    "Workflow Pulse",
+        "type":     "horizontal-bar",
+        "dataKey":  "status",
+        "filterKey":"status",
+        "minWidth": 420,
+        "colors":   ["#bae6fd","#c7d2fe","#fde68a","#ddd6fe","#a7f3d0"]
+      },
+      {
+        "id":       "attention",
+        "title":    "Attention Required",
+        "type":     "donut",
+        "dataKey":  "attention",
+        "filterKey":"severity",
+        "minWidth": 380,
+        "colors":   ["#fecaca","#fef08a","#e0e7ff"],
+        "configurable": true
+      },
+      {
+        "id":       "environment",
+        "title":    "Environment",
+        "type":     "pie",
+        "dataKey":  "environment",
+        "filterKey":"environment",
+        "minWidth": 420,
+        "colors":   ["#c7d2fe","#a7f3d0","#bfdbfe","#fde68a","#ddd6fe","#fbcfe8","#e2e8f0"]
+      },
+      {
+        "id":       "severity",
+        "title":    "Severity",
+        "type":     "radar",
+        "dataKey":  "severity",
+        "filterKey":"severity",
+        "minWidth": 360,
+        "colors":   ["#818cf8"]
+      },
+      {
+        "id":       "ageBySeverity",
+        "title":    "Age by Severity",
+        "type":     "grouped-bar",
+        "dataKey":  "ageBySeverity",
+        "filterKey":"agingBuckets",
+        "minWidth": 440,
+        "colors":   ["#fecaca","#fef08a","#bae6fd","#e0e7ff","#e2e8f0"]
+      },
+      {
+        "id":       "source",
+        "title":    "Defect Source",
+        "type":     "donut",
+        "dataKey":  "source",
+        "filterKey":"defectSource",
+        "minWidth": 380,
+        "colors":   ["#c7d2fe","#cbd5e1"]
+      },
+      {
+        "id":       "tags",
+        "title":    "Defect Tags",
+        "type":     "vertical-bar",
+        "dataKey":  "category",
+        "filterKey":"category",
+        "minWidth": 340,
+        "colors":   ["#c7d2fe","#a7f3d0","#fde68a","#e2e8f0"]
+      },
+      {
+        "id":       "assignedTo",
+        "title":    "Assigned To",
+        "type":     "horizontal-bar",
+        "dataKey":  "assignee",
+        "filterKey":"assignee",
+        "minWidth": 420,
+        "colorScheme": "indigo-gradient"
+      },
+      {
+        "id":       "addedBy",
+        "title":    "Added By",
+        "type":     "horizontal-bar",
+        "dataKey":  "createdBy",
+        "filterKey":"createdBy",
+        "minWidth": 420,
+        "colorScheme": "emerald-gradient"
+      }
+    ]
+  },
+
+  "options": {
+    "status": [
+      { "value": "New",                     "label": "New" },
+      { "value": "Assigned",               "label": "Assigned" },
+      { "value": "Open",                   "label": "Open" },
+      { "value": "Fix In-Progress",        "label": "Fix In-Progress" },
+      { "value": "In Verification",        "label": "In Verification" },
+      { "value": "Ready For Testing",      "label": "Ready For Testing" },
+      { "value": "Rejected",               "label": "Rejected" },
+      { "value": "Waiting for PR",         "label": "Waiting for PR" },
+      { "value": "Verification in Progress","label": "Verification in Progress" },
+      { "value": "Waiting for QA Review",  "label": "Waiting for QA Review" }
+    ],
+    "severity": [
+      { "value": "Crash/Data Loss",  "label": "Crash/Data Loss" },
+      { "value": "Major Problem",    "label": "Major Problem" },
+      { "value": "Minor Problem",    "label": "Minor Problem" },
+      { "value": "Cosmetic",         "label": "Cosmetic" },
+      { "value": "None",             "label": "None" }
+    ],
+    "environment": [
+      { "value": "BCBSKS PROD",      "label": "BCBSKS PROD" },
+      { "value": "DEV",              "label": "DEV" },
+      { "value": "Info Origin PROD", "label": "Info Origin PROD" },
+      { "value": "QA",               "label": "QA" },
+      { "value": "Swiss Re PROD",    "label": "Swiss Re PROD" },
+      { "value": "UAT",              "label": "UAT" },
+      { "value": "Upgrade",          "label": "Upgrade" }
+    ],
+    "category": [
+      { "value": "App",    "label": "App" },
+      { "value": "Report", "label": "Report" },
+      { "value": "Agent",  "label": "Agent" },
+      { "value": "Misc.",  "label": "Misc." }
+    ],
+    "source": [
+      { "value": "User Story",     "label": "User Story" },
+      { "value": "Non-Prod/Prod",  "label": "Non-Prod/Prod" }
+    ],
+    "aging": [
+      { "value": "0-2d",  "label": "0–2 days" },
+      { "value": "3-7d",  "label": "3–7 days" },
+      { "value": "7+ d",  "label": "7+ days"  }
+    ],
+    "priority": [
+      { "value": "Resolve Immediate", "label": "Resolve Immediate" },
+      { "value": "High Attention",    "label": "High Attention" },
+      { "value": "Normal",            "label": "Normal" },
+      { "value": "Low",               "label": "Low" }
+    ],
+    "assigneeFull": [
+      { "value": "Unassigned",            "label": "Unassigned" },
+      { "value": "Rushabh Joshi",         "label": "Rushabh Joshi" },
+      { "value": "Zinel Bhagdeo",         "label": "Zinel Bhagdeo" },
+      { "value": "Shweta Tarate",         "label": "Shweta Tarate" },
+      { "value": "Purvi Bhinde",          "label": "Purvi Bhinde" },
+      { "value": "Piyush Sahu",           "label": "Piyush Sahu" },
+      { "value": "Sakshi Alandkar",       "label": "Sakshi Alandkar" },
+      { "value": "Ashish Kumar Chauhan",  "label": "Ashish Kumar Chauhan" },
+      { "value": "Aman Gupta",            "label": "Aman Gupta" },
+      { "value": "Khushi Bopche",         "label": "Khushi Bopche" },
+      { "value": "Roshani Sahu",          "label": "Roshani Sahu" },
+      { "value": "Bhushan Chaudhary",     "label": "Bhushan Chaudhary" },
+      { "value": "Pankaj Patle",          "label": "Pankaj Patle" },
+      { "value": "Megha Sharma",          "label": "Megha Sharma" },
+      { "value": "Rahul Verma",           "label": "Rahul Verma" },
+      { "value": "Siddharth Rao",         "label": "Siddharth Rao" }
+    ]
+  },
+
+  "colorMaps": {
+    "status": {
+      "New":                      { "color": "#0EA5E9", "bg": "#F0F9FF" },
+      "Assigned":                 { "color": "#6366F1", "bg": "#EEF2FF" },
+      "Open":                     { "color": "#64748B", "bg": "#F8FAFC" },
+      "Fix In-Progress":          { "color": "#8B5CF6", "bg": "#F5F3FF" },
+      "In Verification":          { "color": "#10B981", "bg": "#ECFDF5" },
+      "Ready For Testing":        { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Rejected":                 { "color": "#EF4444", "bg": "#FEF2F2" },
+      "Waiting for PR":           { "color": "#8B5CF6", "bg": "#F5F3FF" },
+      "Verification in Progress": { "color": "#10B981", "bg": "#ECFDF5" },
+      "Waiting for QA Review":    { "color": "#F59E0B", "bg": "#FFFBEB" }
+    },
+    "severity": {
+      "Crash/Data Loss": { "color": "#EF4444", "bg": "#FEF2F2" },
+      "Major Problem":   { "color": "#F97316", "bg": "#FFF7ED" },
+      "Minor Problem":   { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "Cosmetic":        { "color": "#10B981", "bg": "#ECFDF5" },
+      "None":            { "color": "#64748B", "bg": "#F8FAFC" }
+    }
+  },
+
+  "toast": {
+    "position":        "bottom-right",
+    "defaultDuration": 4000
+  },
+
+  "api": {
+    "baseURL":       "/api",
+    "timeout":       8000,
+    "retries":       2,
+    "retryDelay":    500,
+    "mockDelayMs":   600
+  }
+}

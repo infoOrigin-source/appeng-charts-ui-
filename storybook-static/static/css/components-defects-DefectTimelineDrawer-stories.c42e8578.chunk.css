@@ -1,0 +1,368 @@
+.Badge_badge__Fvj-v {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.Badge_badge__Fvj-v.Badge_clickable__kvyn8 {
+  cursor: pointer;
+}
+
+.Badge_badge__Fvj-v.Badge_clickable__kvyn8:hover {
+  opacity: 0.8;
+}
+
+.Badge_status__M0sEn {
+  color: inherit;
+  background: inherit;
+}
+
+.Badge_severity__sfS6M {
+  color: inherit;
+  background: inherit;
+}
+
+.Badge_aging__OyqbP {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.Badge_count__htQvw {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.Badge_accent__qXRbG {
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.Badge_badge__Fvj-v.Badge_clickable__kvyn8 {
+  cursor: pointer;
+}
+
+.Badge_badge__Fvj-v.Badge_clickable__kvyn8:hover {
+  opacity: 0.85;
+}
+
+.Badge_status__M0sEn {
+  color: inherit;
+  background: inherit;
+}
+
+.Badge_severity__sfS6M {
+  color: inherit;
+  background: inherit;
+}
+
+.Badge_aging__OyqbP {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.Badge_count__htQvw {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  padding: 2px 6px;
+  font-size: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.Badge_accent__qXRbG {
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: 2px 6px;
+  font-size: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.DefectTimelineDrawer_content__iqCmj {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.DefectTimelineDrawer_content__iqCmj::-webkit-scrollbar { width: 4px; }
+.DefectTimelineDrawer_content__iqCmj::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Header */
+.DefectTimelineDrawer_header__CQ\+PU {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 20px 20px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.DefectTimelineDrawer_headerMeta__AknyI {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.DefectTimelineDrawer_defectId__\+MMK7 {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.DefectTimelineDrawer_defectTitle__M3Bqk {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.DefectTimelineDrawer_defectDesc__JQFFD {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Sections */
+.DefectTimelineDrawer_section__cHU22 {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+.DefectTimelineDrawer_section__cHU22:last-child { border-bottom: none; }
+
+.DefectTimelineDrawer_sectionTitle__zqtnd {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+/* Lifecycle stage bar */
+.DefectTimelineDrawer_stageBar__G1o9h {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 10px;
+}
+
+.DefectTimelineDrawer_stageItem__lrjuj {
+  flex: 1 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.DefectTimelineDrawer_stageDot__S7qta {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: all var(--transition-base);
+}
+.DefectTimelineDrawer_stageDone__w75VX .DefectTimelineDrawer_stageDot__S7qta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.DefectTimelineDrawer_stageCurrent__JHw8k .DefectTimelineDrawer_stageDot__S7qta {
+  background: #fff;
+  border-color: var(--accent);
+  border-width: 2.5px;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+}
+
+.DefectTimelineDrawer_stagePulse__9M7-c {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: DefectTimelineDrawer_pulse__atKk- 1.4s ease infinite;
+}
+@keyframes DefectTimelineDrawer_pulse__atKk- {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.6; }
+}
+
+.DefectTimelineDrawer_stageLine__C7cqB {
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 11px);
+  right: calc(-50% + 11px);
+  height: 2px;
+  background: var(--border);
+  transition: background var(--transition-base);
+}
+.DefectTimelineDrawer_stageLineDone__YtHGL { background: var(--accent); }
+
+.DefectTimelineDrawer_stageLabel__GB-aw {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.DefectTimelineDrawer_stageDone__w75VX .DefectTimelineDrawer_stageLabel__GB-aw,
+.DefectTimelineDrawer_stageCurrent__JHw8k .DefectTimelineDrawer_stageLabel__GB-aw {
+  color: var(--accent);
+}
+
+/* Progress bar */
+.DefectTimelineDrawer_progressWrap__I8hvP {
+  height: 4px;
+  background: var(--surface-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.DefectTimelineDrawer_progressBar__v2xfJ {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #818cf8);
+  border-radius: var(--radius-full);
+  transition: width 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.DefectTimelineDrawer_progressPct__mi6Tu {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-align: right;
+}
+
+/* Timeline events */
+.DefectTimelineDrawer_noEvents__jg9R0 {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.DefectTimelineDrawer_timeline__6-qXB {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.DefectTimelineDrawer_event__aPuB7 {
+  display: flex;
+  gap: 12px;
+}
+
+.DefectTimelineDrawer_eventDotWrap__RL6vo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 20px;
+  padding-top: 3px;
+}
+
+.DefectTimelineDrawer_eventDot__vQ94K {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.DefectTimelineDrawer_eventLatest__XUUCP .DefectTimelineDrawer_eventDot__vQ94K {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.DefectTimelineDrawer_eventLine__qzzW2 {
+  flex: 1 1;
+  width: 2px;
+  background: var(--border-light);
+  margin-top: 4px;
+  min-height: 20px;
+}
+
+.DefectTimelineDrawer_eventBody__WJc44 {
+  flex: 1 1;
+  padding-bottom: 20px;
+}
+
+.DefectTimelineDrawer_eventHeader__dI7R8 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.DefectTimelineDrawer_eventTime__DfiYk {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.DefectTimelineDrawer_eventUser__hWDJr {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.DefectTimelineDrawer_eventNote__eOWKC {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-xs);
+  border-left: 3px solid var(--border);
+  line-height: 1.5;
+}
+
+/* Details grid */
+.DefectTimelineDrawer_detailGrid__vgLDu {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-gap: 8px 16px;
+  gap: 8px 16px;
+}
+.DefectTimelineDrawer_detailGrid__vgLDu dt {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.DefectTimelineDrawer_detailGrid__vgLDu dd {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+
+/*# sourceMappingURL=components-defects-DefectTimelineDrawer-stories.c42e8578.chunk.css.map*/

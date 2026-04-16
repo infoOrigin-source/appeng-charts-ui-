@@ -1,0 +1,49 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.root.open {
+  pointer-events: all;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity var(--transition-drawer);
+}
+
+.root.open .backdrop {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 600px;
+  background: var(--surface);
+  box-shadow: -2px 0 8px rgba(0,0,0,0.04), -16px 0 48px rgba(0,0,0,0.10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  transform: translateX(100%);
+  transition: transform var(--transition-drawer);
+  border-left: 1px solid var(--border);
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+.root.open .panel {
+  transform: translateX(0);
+}

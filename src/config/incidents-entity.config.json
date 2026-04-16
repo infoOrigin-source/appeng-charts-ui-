@@ -1,0 +1,420 @@
+{
+  "entity": {
+    "key":            "incidents",
+    "label":          "Incidents",
+    "labelSingular":  "Incident",
+    "labelPlural":    "Incidents",
+    "description":    "Track and resolve production and pre-production incidents",
+    "icon":           "🚨",
+    "idField":        "id",
+    "defaultSortKey": "id",
+    "defaultSortDir": "desc",
+    "eventsField":    null
+  },
+
+  "api": {
+    "endpoints": {
+      "list":   "GET /incidents",
+      "create": "POST /incidents",
+      "update": "PUT /incidents/:id",
+      "delete": "DELETE /incidents/:id"
+    },
+    "mockDelayMs": 600
+  },
+
+  "app": {
+    "title":    "Incident Tracker",
+    "subtitle": "Quality Engineering · InfoQA"
+  },
+
+  "commandBar": {
+    "tools": [
+      { "id": "charts",  "label": "Visual Analytics", "defaultOn": true  },
+      { "id": "filters", "label": "Filters",           "defaultOn": false, "showBadge": true }
+    ]
+  },
+
+  "schema": [
+    {
+      "key":           "id",
+      "label":         "INC ID",
+      "dataType":      "string",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "mono",
+      "width":         95
+    },
+    {
+      "key":                "title",
+      "label":              "Incident Title",
+      "dataType":           "string",
+      "inTable":            true,
+      "sortable":           true,
+      "tableRenderer":      "bold-truncate",
+      "minWidth":           280,
+      "inForm":             true,
+      "formType":           "text",
+      "required":           true,
+      "placeholder":        "Brief description of the incident…",
+      "maxLength":          200,
+      "colSpan":            2,
+      "autoFocusOnCreate":  true
+    },
+    {
+      "key":         "description",
+      "label":       "Description",
+      "dataType":    "text",
+      "inForm":      true,
+      "formType":    "textarea",
+      "required":    true,
+      "placeholder": "Describe the incident, symptoms, impact, and timeline…",
+      "rows":        4,
+      "colSpan":     2
+    },
+    {
+      "key":             "status",
+      "label":           "Status",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "status-badge",
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"status",
+      "filterIcon":      "circle-dot",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "status",
+      "defaultValue":    "Open",
+      "colSpan":         1
+    },
+    {
+      "key":             "severity",
+      "label":           "Severity",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "severity-badge",
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"severity",
+      "filterIcon":      "alert-triangle",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "severity",
+      "defaultValue":    "P3 - Medium",
+      "colSpan":         1
+    },
+    {
+      "key":             "affectedSystem",
+      "label":           "System",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "generic-badge",
+      "maxWidth":        160,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"affectedSystem",
+      "filterIcon":      "cpu",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "affectedSystem",
+      "defaultValue":    "Web Frontend",
+      "colSpan":         1
+    },
+    {
+      "key":             "slaStatus",
+      "label":           "SLA",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "status-badge",
+      "maxWidth":        110,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"slaStatus",
+      "filterIcon":      "clock",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "slaStatus",
+      "defaultValue":    "On Track",
+      "colSpan":         1
+    },
+    {
+      "key":              "assignedTo",
+      "label":            "Assigned To",
+      "dataType":         "string",
+      "inTable":          true,
+      "sortable":         true,
+      "tableRenderer":    "truncate",
+      "maxWidth":         140,
+      "filterable":       true,
+      "filterType":       "multi-select-dynamic",
+      "filterDynamicFrom":"assignedTo",
+      "filterIcon":       "user",
+      "inForm":           true,
+      "formType":         "select",
+      "optionsKey":       "teamMembers",
+      "defaultValue":     "Unassigned",
+      "colSpan":          1
+    },
+    {
+      "key":         "affectedCustomers",
+      "label":       "Affected Customer",
+      "dataType":    "string",
+      "inTable":     false,
+      "inForm":      true,
+      "formType":    "text",
+      "placeholder": "e.g. Swiss Re, BCBSKS, All",
+      "colSpan":     1
+    },
+    {
+      "key":         "reportedBy",
+      "label":       "Reported By",
+      "dataType":    "string",
+      "inTable":     false,
+      "inForm":      true,
+      "formType":    "text",
+      "placeholder": "Who reported this incident",
+      "colSpan":     1
+    },
+    {
+      "key":           "agingHours",
+      "label":         "Age (hrs)",
+      "dataType":      "number",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "number"
+    },
+    {
+      "key":      "resolvedAt",
+      "label":    "Resolved At",
+      "dataType": "date",
+      "inTable":  false
+    },
+    {
+      "key":      "createdAt",
+      "label":    "Created",
+      "dataType": "date",
+      "inTable":  false
+    }
+  ],
+
+  "table": {
+    "columns": ["id", "title", "affectedSystem", "severity", "status", "slaStatus", "assignedTo", "agingHours", "__actions"],
+    "emptyStateLabel": "No incidents match your current filters.",
+    "clickRowLabel":   "View details",
+    "pagination": {
+      "defaultPageSize":  20,
+      "pageSizeOptions":  [10, 20, 30, 50],
+      "pageSizeLabel":    "Rows per page",
+      "summaryTemplate":  "{start}–{end} of {total} incidents"
+    }
+  },
+
+  "filters": {
+    "groups":     ["status", "severity", "affectedSystem", "slaStatus", "assignedTo"],
+    "resetLabel": "Clear {count}"
+  },
+
+  "form": {
+    "fields":      ["title", "description", "status", "severity", "affectedSystem", "slaStatus", "assignedTo", "affectedCustomers", "reportedBy"],
+    "createTitle": "New Incident",
+    "editTitle":   "Edit Incident",
+    "ai": { "enabled": false },
+    "actions": {
+      "cancel": { "label": "Cancel"           },
+      "save":   { "label": "Save Changes"     },
+      "create": { "label": "Log Incident"     }
+    }
+  },
+
+  "charts": {
+    "scrollStep": 420,
+    "cards": [
+      {
+        "id": "status",
+        "title": "Incident Status",
+        "type": "pie",
+        "dataKey": "status",
+        "filterKey": "status",
+        "minWidth": 240
+      },
+      {
+        "id": "severity",
+        "title": "Severity Breakdown",
+        "type": "pie",
+        "dataKey": "severity",
+        "filterKey": "severity",
+        "minWidth": 240,
+        "colors": ["#EF4444","#F97316","#3B82F6","#10B981"]
+      },
+      {
+        "id": "slaStatus",
+        "title": "SLA Compliance",
+        "type": "pie",
+        "dataKey": "slaStatus",
+        "filterKey": "slaStatus",
+        "minWidth": 240,
+        "colors": ["#EF4444","#F59E0B","#10B981"]
+      },
+      {
+        "id": "affectedSystem",
+        "title": "Incidents by System",
+        "type": "horizontal-bar",
+        "dataKey": "affectedSystem",
+        "filterKey": "affectedSystem",
+        "minWidth": 320,
+        "maxRows": 8,
+        "colorScheme": "indigo"
+      },
+      {
+        "id": "assignedTo",
+        "title": "Engineer Workload",
+        "type": "horizontal-bar",
+        "dataKey": "assignedTo",
+        "filterKey": "assignedTo",
+        "minWidth": 320,
+        "maxRows": 6,
+        "colorScheme": "emerald"
+      },
+      {
+        "id": "affectedCustomers",
+        "title": "Customer Impact",
+        "type": "bar",
+        "dataKey": "affectedCustomers",
+        "filterKey": "affectedCustomers",
+        "minWidth": 300,
+        "colors": ["#c7d2fe","#a7f3d0","#bfdbfe","#fde68a","#ddd6fe"]
+      },
+      {
+        "id": "kpi-total",
+        "title": "Total Incidents",
+        "type": "kpi-card",
+        "dataKey": "status",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "🚨", "colorTheme": "#6366f1", "subtitle": "All incidents" }
+      },
+      {
+        "id": "kpi-open",
+        "title": "Open Incidents",
+        "type": "kpi-card",
+        "dataKey": "status",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "🔴", "colorTheme": "#ef4444", "subtitle": "Open / Investigating" }
+      },
+      {
+        "id": "system-severity-heatmap",
+        "title": "System × Severity Heatmap",
+        "type": "heatmap",
+        "dataKey": "affectedSystem",
+        "heatmapRowField": "affectedSystem",
+        "heatmapColField": "severity",
+        "minWidth": 360,
+        "maxWidth": 520
+      },
+      {
+        "id": "incident-trend",
+        "title": "Incident Volume Trend",
+        "type": "line",
+        "dataKey": "status",
+        "timeField": "createdAt",
+        "timeGranularity": "month",
+        "minWidth": 280,
+        "colors": ["#ef4444"]
+      },
+      {
+        "id": "recent-critical",
+        "title": "Recent P1 Incidents",
+        "type": "chart-table",
+        "dataKey": "severity",
+        "tableFields": ["id", "title", "severity", "affectedSystem", "status"],
+        "tableMaxRows": 6,
+        "minWidth": 420,
+        "maxWidth": 560
+      }
+    ]
+  },
+
+  "options": {
+    "status": [
+      { "value": "Open",          "label": "Open"          },
+      { "value": "Investigating", "label": "Investigating" },
+      { "value": "Resolved",      "label": "Resolved"      },
+      { "value": "Closed",        "label": "Closed"        }
+    ],
+    "severity": [
+      { "value": "P1 - Critical", "label": "P1 - Critical" },
+      { "value": "P2 - High",     "label": "P2 - High"     },
+      { "value": "P3 - Medium",   "label": "P3 - Medium"   },
+      { "value": "P4 - Low",      "label": "P4 - Low"      }
+    ],
+    "affectedSystem": [
+      { "value": "Authentication",    "label": "Authentication"    },
+      { "value": "Agent Service",     "label": "Agent Service"     },
+      { "value": "Reports",           "label": "Reports"           },
+      { "value": "Web Frontend",      "label": "Web Frontend"      },
+      { "value": "Database",          "label": "Database"          },
+      { "value": "Email Service",     "label": "Email Service"     },
+      { "value": "File Service",      "label": "File Service"      },
+      { "value": "Infrastructure",    "label": "Infrastructure"    },
+      { "value": "API Gateway",       "label": "API Gateway"       },
+      { "value": "Search",            "label": "Search"            },
+      { "value": "CI/CD",             "label": "CI/CD"             },
+      { "value": "Cache",             "label": "Cache"             },
+      { "value": "Notification Service","label": "Notification Service"}
+    ],
+    "slaStatus": [
+      { "value": "Breached",  "label": "Breached"  },
+      { "value": "At Risk",   "label": "At Risk"   },
+      { "value": "On Track",  "label": "On Track"  },
+      { "value": "Met",       "label": "Met"       }
+    ],
+    "teamMembers": [
+      { "value": "Unassigned",           "label": "Unassigned"           },
+      { "value": "Rushabh Joshi",        "label": "Rushabh Joshi"        },
+      { "value": "Zinel Bhagdeo",        "label": "Zinel Bhagdeo"        },
+      { "value": "Shweta Tarate",        "label": "Shweta Tarate"        },
+      { "value": "Purvi Bhinde",         "label": "Purvi Bhinde"         },
+      { "value": "Piyush Sahu",          "label": "Piyush Sahu"          },
+      { "value": "Sakshi Alandkar",      "label": "Sakshi Alandkar"      },
+      { "value": "Ashish Kumar Chauhan", "label": "Ashish Kumar Chauhan" },
+      { "value": "Aman Gupta",           "label": "Aman Gupta"           },
+      { "value": "Khushi Bopche",        "label": "Khushi Bopche"        },
+      { "value": "Roshani Sahu",         "label": "Roshani Sahu"         },
+      { "value": "Bhushan Chaudhary",    "label": "Bhushan Chaudhary"    },
+      { "value": "Pankaj Patle",         "label": "Pankaj Patle"         },
+      { "value": "Megha Sharma",         "label": "Megha Sharma"         },
+      { "value": "Rahul Verma",          "label": "Rahul Verma"          },
+      { "value": "Siddharth Rao",        "label": "Siddharth Rao"        }
+    ]
+  },
+
+  "colorMaps": {
+    "status": {
+      "Open":          { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "Investigating": { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Resolved":      { "color": "#10B981", "bg": "#ECFDF5" },
+      "Closed":        { "color": "#64748B", "bg": "#F8FAFC" }
+    },
+    "severity": {
+      "P1 - Critical": { "color": "#EF4444", "bg": "#FEF2F2" },
+      "P2 - High":     { "color": "#F97316", "bg": "#FFF7ED" },
+      "P3 - Medium":   { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "P4 - Low":      { "color": "#10B981", "bg": "#ECFDF5" }
+    },
+    "slaStatus": {
+      "Breached": { "color": "#EF4444", "bg": "#FEF2F2" },
+      "At Risk":  { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "On Track": { "color": "#10B981", "bg": "#ECFDF5" },
+      "Met":      { "color": "#6366F1", "bg": "#EEF2FF" }
+    }
+  }
+}

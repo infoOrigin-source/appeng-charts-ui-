@@ -1,0 +1,58 @@
+@keyframes Skeleton_shimmer__LWUKB {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.Skeleton_skeleton__-XiS3 {
+  display: inline-block;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 1200px 100%;
+  animation: Skeleton_shimmer__LWUKB 1.6s infinite linear;
+}
+
+/* Table skeleton */
+.Skeleton_tableSkeletonRoot__oKL5M {
+  padding: 0 4px;
+}
+
+.Skeleton_tableSkeletonHeader__1qKgU {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.Skeleton_tableSkeletonRow__bF6Xu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 16px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+/* Chart strip skeleton */
+.Skeleton_chartStripSkeleton__ZKmb0 {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.Skeleton_chartCardSkeleton__bGTSY {
+  flex: 0 0 380px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #f1f5f9;
+}
+
+/* Filter bar skeleton */
+.Skeleton_filterBarSkeleton__lvMTD {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+/*# sourceMappingURL=components-ui-Skeleton-stories.5bac9b1d.chunk.css.map*/

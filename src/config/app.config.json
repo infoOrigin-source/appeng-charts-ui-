@@ -1,0 +1,24 @@
+{
+  "app": {
+    "title": "Defect Management Dashboard",
+    "subtitle": "Smart Defect Control Center"
+  },
+  "pagination": {
+    "defaultPageSize": 20,
+    "pageSizeOptions": [20, 30, 50]
+  },
+  "attentionThresholds": {
+    "crash": 3,
+    "major": 7,
+    "stale": 90
+  },
+  "ai": {
+    "mockDelayMs": 1500,
+    "enabled": true
+  },
+  "charts": {
+    "scrollStep": 420,
+    "maxAssigneeRows": 6,
+    "maxCreatorRows": 6
+  }
+}

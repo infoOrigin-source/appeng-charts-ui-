@@ -1,0 +1,203 @@
+﻿/* ── Panel ────────────────────────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.headerTitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.resetBtn {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+.resetBtn:hover { background: var(--accent-light); }
+
+/* Groups row — all dropdowns sit inline */
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+/* ── Dropdown wrapper ─────────────────────────────────────────────────────── */
+.dropdown {
+  position: relative;
+}
+
+/* Trigger button */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+              color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.trigger:hover {
+  background: var(--surface-hover);
+  border-color: #cbd5e1;
+  color: var(--text-primary);
+}
+.triggerOpen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.10);
+}
+.triggerActive {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.triggerActive:hover {
+  background: #e0e7ff;
+}
+
+.triggerLabel { line-height: 1; }
+
+.triggerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-full);
+  line-height: 1;
+}
+
+.chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+.chevronOpen { transform: rotate(180deg); }
+
+/* ── Dropdown menu ────────────────────────────────────────────────────────── */
+.menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 400;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 210px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  /* sleek scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+.menu::-webkit-scrollbar       { width: 5px; }
+.menu::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+.menu::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.menu::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Option row ───────────────────────────────────────────────────────────── */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.option:hover { background: var(--surface-alt); }
+.optionChecked { background: var(--accent-light); }
+.optionChecked:hover { background: #dde4fd; }
+
+/* Custom checkbox */
+.checkboxNative {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.checkboxBox {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+.checkboxChecked {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.20);
+}
+
+.optionLabel {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.optionChecked .optionLabel { color: var(--accent); font-weight: 600; }
+
+.optionCount {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  border-radius: var(--radius-full);
+  padding: 1px 6px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.optionChecked .optionCount {
+  background: rgba(99,102,241,0.12);
+  color: var(--accent);
+}
+

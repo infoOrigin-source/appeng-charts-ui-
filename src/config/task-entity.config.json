@@ -1,0 +1,362 @@
+{
+  "entity": {
+    "key":            "tasks",
+    "label":          "Tasks",
+    "labelSingular":  "Task",
+    "labelPlural":    "Tasks",
+    "description":    "Plan and track work items",
+    "icon":           "✅",
+    "idField":        "id",
+    "defaultSortKey": "dueDate",
+    "defaultSortDir": "asc"
+  },
+
+  "api": {
+    "endpoints": {
+      "list":   "GET /tasks",
+      "create": "POST /tasks",
+      "update": "PUT /tasks/:id",
+      "delete": "DELETE /tasks/:id"
+    },
+    "mockDelayMs": 600
+  },
+
+  "app": {
+    "title":    "Task Board",
+    "subtitle": "Engineering · InfoQA"
+  },
+
+  "commandBar": {
+    "tools": [
+      { "id": "charts",  "label": "Visual Analytics", "defaultOn": true  },
+      { "id": "filters", "label": "Filters",           "defaultOn": false, "showBadge": true }
+    ]
+  },
+
+  "schema": [
+    {
+      "key":           "id",
+      "label":         "ID",
+      "dataType":      "string",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "mono",
+      "width":         90
+    },
+    {
+      "key":                "title",
+      "label":              "Task Title",
+      "dataType":           "string",
+      "inTable":            true,
+      "sortable":           true,
+      "tableRenderer":      "bold-truncate",
+      "minWidth":           260,
+      "inForm":             true,
+      "formType":           "text",
+      "required":           true,
+      "placeholder":        "Brief, descriptive task title…",
+      "maxLength":          200,
+      "colSpan":            2,
+      "autoFocusOnCreate":  true
+    },
+    {
+      "key":         "description",
+      "label":       "Description",
+      "dataType":    "text",
+      "inForm":      true,
+      "formType":    "textarea",
+      "placeholder": "What needs to be done? Include acceptance criteria…",
+      "rows":        3,
+      "colSpan":     2
+    },
+    {
+      "key":             "status",
+      "label":           "Status",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "generic-badge",
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"taskStatus",
+      "filterIcon":      "circle-dot",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "taskStatus",
+      "defaultValue":    "To Do",
+      "colSpan":         1
+    },
+    {
+      "key":             "priority",
+      "label":           "Priority",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "generic-badge",
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"priority",
+      "filterIcon":      "alert-triangle",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "priority",
+      "defaultValue":    "Medium",
+      "colSpan":         1
+    },
+    {
+      "key":             "project",
+      "label":           "Project",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "truncate",
+      "maxWidth":        160,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"project",
+      "filterIcon":      "folder",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "project",
+      "colSpan":         1
+    },
+    {
+      "key":           "assignedTo",
+      "label":         "Assigned To",
+      "dataType":      "string",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "truncate",
+      "maxWidth":      130,
+      "filterable":    true,
+      "filterType":    "multi-select-dynamic",
+      "filterDynamicFrom": "assignedTo",
+      "filterIcon":    "user",
+      "inForm":        true,
+      "formType":      "select",
+      "optionsKey":    "teamMembers",
+      "defaultValue":  "Unassigned",
+      "colSpan":       2
+    },
+    {
+      "key":           "dueDate",
+      "label":         "Due Date",
+      "dataType":      "date",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "date",
+      "inForm":        true,
+      "formType":      "date",
+      "colSpan":       1
+    },
+    {
+      "key":      "estimatedHours",
+      "label":    "Est. Hours",
+      "dataType": "number",
+      "inForm":   true,
+      "formType": "number",
+      "placeholder": "e.g. 8",
+      "colSpan":  1
+    },
+    {
+      "key":              "createdBy",
+      "label":            "Added By",
+      "dataType":         "string",
+      "inTable":          true,
+      "sortable":         true,
+      "tableRenderer":    "truncate",
+      "maxWidth":         120,
+      "filterable":       true,
+      "filterType":       "multi-select-dynamic",
+      "filterDynamicFrom":"createdBy",
+      "filterIcon":       "user-plus"
+    },
+    {
+      "key":      "createdAt",
+      "label":    "Created",
+      "dataType": "date"
+    },
+    {
+      "key":      "updatedAt",
+      "label":    "Updated",
+      "dataType": "date"
+    }
+  ],
+
+  "table": {
+    "columns": ["id", "title", "project", "status", "priority", "assignedTo", "dueDate", "createdBy", "__actions"],
+    "emptyStateLabel": "No tasks match your current filters.",
+    "pagination": {
+      "defaultPageSize":  20,
+      "pageSizeOptions":  [10, 20, 30, 50],
+      "pageSizeLabel":    "Rows per page",
+      "summaryTemplate":  "{start}–{end} of {total} tasks"
+    }
+  },
+
+  "filters": {
+    "groups":     ["status", "priority", "project", "assignedTo", "createdBy"],
+    "resetLabel": "Clear {count}"
+  },
+
+  "form": {
+    "fields":      ["title", "description", "status", "priority", "project", "assignedTo", "dueDate", "estimatedHours"],
+    "createTitle": "New Task",
+    "editTitle":   "Edit Task",
+    "actions": {
+      "cancel": { "label": "Cancel"      },
+      "save":   { "label": "Save Changes"},
+      "create": { "label": "Create Task" }
+    }
+  },
+
+  "charts": {
+    "scrollStep": 420,
+    "cards": [
+      {
+        "id":       "status",
+        "title":    "Status Distribution",
+        "type":     "pie",
+        "dataKey":  "status",
+        "filterKey":"status",
+        "minWidth": 240
+      },
+      {
+        "id":       "priority",
+        "title":    "Priority Breakdown",
+        "type":     "pie",
+        "dataKey":  "priority",
+        "filterKey":"priority",
+        "minWidth": 240
+      },
+      {
+        "id":       "project",
+        "title":    "Tasks by Project",
+        "type":     "bar",
+        "dataKey":  "project",
+        "filterKey":"project",
+        "minWidth": 340,
+        "colors":   ["#c7d2fe","#a7f3d0","#bfdbfe","#fde68a","#ddd6fe"]
+      },
+      {
+        "id":       "assignedTo",
+        "title":    "Team Workload",
+        "type":     "horizontal-bar",
+        "dataKey":  "assignedTo",
+        "filterKey":"assignedTo",
+        "minWidth": 320,
+        "maxRows":  8,
+        "colorScheme": "indigo"
+      },
+      {
+        "id": "kpi-total",
+        "title": "Total Tasks",
+        "type": "kpi-card",
+        "dataKey": "status",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "✅", "colorTheme": "#6366f1", "subtitle": "All tasks" }
+      },
+      {
+        "id": "kpi-done",
+        "title": "Completed",
+        "type": "kpi-card",
+        "dataKey": "status",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "🎯", "colorTheme": "#10b981", "subtitle": "Status: Done" }
+      },
+      {
+        "id": "status-donut",
+        "title": "Status Breakdown",
+        "type": "donut",
+        "dataKey": "status",
+        "filterKey": "status",
+        "minWidth": 240
+      },
+      {
+        "id": "creation-trend",
+        "title": "Task Creation Trend",
+        "type": "line",
+        "dataKey": "status",
+        "timeField": "createdAt",
+        "timeGranularity": "month",
+        "minWidth": 280,
+        "colors": ["#818cf8"]
+      },
+      {
+        "id": "priority-area",
+        "title": "Priority Over Time",
+        "type": "stacked-area",
+        "dataKey": "priority",
+        "stackByField": "priority",
+        "timeField": "createdAt",
+        "timeGranularity": "month",
+        "minWidth": 300,
+        "colors": ["#ef4444","#f97316","#3b82f6","#94a3b8"]
+      }
+    ]
+  },
+
+  "options": {
+    "taskStatus": [
+      { "value": "Backlog",     "label": "Backlog"     },
+      { "value": "To Do",       "label": "To Do"       },
+      { "value": "In Progress", "label": "In Progress" },
+      { "value": "In Review",   "label": "In Review"   },
+      { "value": "Done",        "label": "Done"        },
+      { "value": "Cancelled",   "label": "Cancelled"   }
+    ],
+    "priority": [
+      { "value": "Critical", "label": "Critical" },
+      { "value": "High",     "label": "High"     },
+      { "value": "Medium",   "label": "Medium"   },
+      { "value": "Low",      "label": "Low"      }
+    ],
+    "project": [
+      { "value": "InfoQA Core",          "label": "InfoQA Core"          },
+      { "value": "Execution Engine",     "label": "Execution Engine"     },
+      { "value": "Test Builder",         "label": "Test Builder"         },
+      { "value": "Analytics Dashboard",  "label": "Analytics Dashboard"  },
+      { "value": "CI/CD Pipeline",       "label": "CI/CD Pipeline"       }
+    ],
+    "teamMembers": [
+      { "value": "Unassigned",           "label": "Unassigned"           },
+      { "value": "Rushabh Joshi",        "label": "Rushabh Joshi"        },
+      { "value": "Zinel Bhagdeo",        "label": "Zinel Bhagdeo"        },
+      { "value": "Shweta Tarate",        "label": "Shweta Tarate"        },
+      { "value": "Purvi Bhinde",         "label": "Purvi Bhinde"         },
+      { "value": "Piyush Sahu",          "label": "Piyush Sahu"          },
+      { "value": "Sakshi Alandkar",      "label": "Sakshi Alandkar"      },
+      { "value": "Ashish Kumar Chauhan", "label": "Ashish Kumar Chauhan" },
+      { "value": "Aman Gupta",           "label": "Aman Gupta"           },
+      { "value": "Khushi Bopche",        "label": "Khushi Bopche"        },
+      { "value": "Roshani Sahu",         "label": "Roshani Sahu"         },
+      { "value": "Bhushan Chaudhary",    "label": "Bhushan Chaudhary"    },
+      { "value": "Pankaj Patle",         "label": "Pankaj Patle"         },
+      { "value": "Megha Sharma",         "label": "Megha Sharma"         },
+      { "value": "Rahul Verma",          "label": "Rahul Verma"          },
+      { "value": "Siddharth Rao",        "label": "Siddharth Rao"        }
+    ]
+  },
+
+  "colorMaps": {
+    "status": {
+      "Backlog":     { "color": "#64748B", "bg": "#F8FAFC" },
+      "To Do":       { "color": "#0EA5E9", "bg": "#F0F9FF" },
+      "In Progress": { "color": "#8B5CF6", "bg": "#F5F3FF" },
+      "In Review":   { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Done":        { "color": "#10B981", "bg": "#ECFDF5" },
+      "Cancelled":   { "color": "#EF4444", "bg": "#FEF2F2" }
+    },
+    "priority": {
+      "Critical": { "color": "#EF4444", "bg": "#FEF2F2" },
+      "High":     { "color": "#F97316", "bg": "#FFF7ED" },
+      "Medium":   { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "Low":      { "color": "#64748B", "bg": "#F8FAFC" }
+    }
+  }
+}

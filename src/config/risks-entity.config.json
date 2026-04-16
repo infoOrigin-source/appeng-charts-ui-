@@ -1,0 +1,428 @@
+{
+  "entity": {
+    "key":            "risks",
+    "label":          "Risk Register",
+    "labelSingular":  "Risk",
+    "labelPlural":    "Risks",
+    "description":    "Identify, assess and mitigate project risks",
+    "icon":           "⚠️",
+    "idField":        "id",
+    "defaultSortKey": "id",
+    "defaultSortDir": "desc",
+    "eventsField":    null
+  },
+
+  "api": {
+    "endpoints": {
+      "list":   "GET /risks",
+      "create": "POST /risks",
+      "update": "PUT /risks/:id",
+      "delete": "DELETE /risks/:id"
+    },
+    "mockDelayMs": 500
+  },
+
+  "app": {
+    "title":    "Risk Register",
+    "subtitle": "Quality Engineering · InfoQA"
+  },
+
+  "commandBar": {
+    "tools": [
+      { "id": "charts",  "label": "Visual Analytics", "defaultOn": true  },
+      { "id": "filters", "label": "Filters",           "defaultOn": false, "showBadge": true }
+    ]
+  },
+
+  "schema": [
+    {
+      "key":           "id",
+      "label":         "RSK ID",
+      "dataType":      "string",
+      "inTable":       true,
+      "sortable":      true,
+      "tableRenderer": "mono",
+      "width":         90
+    },
+    {
+      "key":                "title",
+      "label":              "Risk Title",
+      "dataType":           "string",
+      "inTable":            true,
+      "sortable":           true,
+      "tableRenderer":      "bold-truncate",
+      "minWidth":           280,
+      "inForm":             true,
+      "formType":           "text",
+      "required":           true,
+      "placeholder":        "Concise risk statement…",
+      "maxLength":          200,
+      "colSpan":            2,
+      "autoFocusOnCreate":  true
+    },
+    {
+      "key":         "description",
+      "label":       "Description",
+      "dataType":    "text",
+      "inForm":      true,
+      "formType":    "textarea",
+      "required":    true,
+      "placeholder": "Describe the risk, its root cause, and potential consequences…",
+      "rows":        3,
+      "colSpan":     2
+    },
+    {
+      "key":         "mitigation",
+      "label":       "Mitigation Plan",
+      "dataType":    "text",
+      "inForm":      true,
+      "formType":    "textarea",
+      "required":    false,
+      "placeholder": "Actions taken or planned to reduce the risk…",
+      "rows":        3,
+      "colSpan":     2
+    },
+    {
+      "key":             "status",
+      "label":           "Status",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "status-badge",
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"status",
+      "filterIcon":      "circle-dot",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "status",
+      "defaultValue":    "Open",
+      "colSpan":         1
+    },
+    {
+      "key":             "category",
+      "label":           "Category",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "generic-badge",
+      "maxWidth":        130,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"category",
+      "filterIcon":      "tag",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "category",
+      "defaultValue":    "Technical",
+      "colSpan":         1
+    },
+    {
+      "key":             "likelihood",
+      "label":           "Likelihood",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "severity-badge",
+      "maxWidth":        120,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"likelihood",
+      "filterIcon":      "trending-up",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "likelihood",
+      "defaultValue":    "Medium",
+      "colSpan":         1
+    },
+    {
+      "key":             "impact",
+      "label":           "Impact",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "severity-badge",
+      "maxWidth":        120,
+      "filterable":      true,
+      "filterType":      "multi-select",
+      "filterOptionsKey":"impact",
+      "filterIcon":      "alert-triangle",
+      "inForm":          true,
+      "formType":        "select",
+      "required":        true,
+      "optionsKey":      "impact",
+      "defaultValue":    "Medium",
+      "colSpan":         1
+    },
+    {
+      "key":             "riskScore",
+      "label":           "Risk Score",
+      "dataType":        "enum",
+      "inTable":         true,
+      "sortable":        true,
+      "tableRenderer":   "status-badge",
+      "maxWidth":        110,
+      "filterable":      false
+    },
+    {
+      "key":              "owner",
+      "label":            "Risk Owner",
+      "dataType":         "string",
+      "inTable":          true,
+      "sortable":         true,
+      "tableRenderer":    "truncate",
+      "maxWidth":         140,
+      "filterable":       true,
+      "filterType":       "multi-select-dynamic",
+      "filterDynamicFrom":"owner",
+      "filterIcon":       "user",
+      "inForm":           true,
+      "formType":         "select",
+      "optionsKey":       "teamMembers",
+      "defaultValue":     "Unassigned",
+      "colSpan":          1
+    },
+    {
+      "key":         "reviewDate",
+      "label":       "Review Date",
+      "dataType":    "date",
+      "inTable":     true,
+      "sortable":    true,
+      "tableRenderer":"date",
+      "inForm":      true,
+      "formType":    "date",
+      "colSpan":     1
+    },
+    {
+      "key":      "createdAt",
+      "label":    "Created",
+      "dataType": "date",
+      "inTable":  false
+    }
+  ],
+
+  "table": {
+    "columns": ["id", "title", "category", "likelihood", "impact", "riskScore", "status", "owner", "reviewDate", "__actions"],
+    "emptyStateLabel": "No risks match your current filters.",
+    "clickRowLabel":   "View details",
+    "pagination": {
+      "defaultPageSize":  20,
+      "pageSizeOptions":  [10, 20, 30, 50],
+      "pageSizeLabel":    "Rows per page",
+      "summaryTemplate":  "{start}–{end} of {total} risks"
+    }
+  },
+
+  "filters": {
+    "groups":     ["category", "likelihood", "impact", "status", "owner"],
+    "resetLabel": "Clear {count}"
+  },
+
+  "form": {
+    "fields":      ["title", "description", "mitigation", "status", "category", "likelihood", "impact", "owner", "reviewDate"],
+    "createTitle": "New Risk",
+    "editTitle":   "Edit Risk",
+    "ai": { "enabled": false },
+    "actions": {
+      "cancel": { "label": "Cancel"      },
+      "save":   { "label": "Save Changes"},
+      "create": { "label": "Log Risk"    }
+    }
+  },
+
+  "charts": {
+    "scrollStep": 420,
+    "cards": [
+      {
+        "id": "riskScore",
+        "title": "Risk Score Heatmap",
+        "type": "pie",
+        "dataKey": "riskScore",
+        "filterKey": "riskScore",
+        "minWidth": 240,
+        "colors": ["#EF4444","#F97316","#F59E0B","#10B981"]
+      },
+      {
+        "id": "status",
+        "title": "Mitigation Status",
+        "type": "pie",
+        "dataKey": "status",
+        "filterKey": "status",
+        "minWidth": 240
+      },
+      {
+        "id": "category",
+        "title": "Risk Categories",
+        "type": "bar",
+        "dataKey": "category",
+        "filterKey": "category",
+        "minWidth": 320,
+        "colors": ["#c7d2fe","#a7f3d0","#bfdbfe","#fde68a","#ddd6fe","#fbcfe8"]
+      },
+      {
+        "id": "likelihood",
+        "title": "Likelihood Spread",
+        "type": "bar",
+        "dataKey": "likelihood",
+        "filterKey": "likelihood",
+        "minWidth": 280,
+        "colors": ["#10B981","#F59E0B","#F97316","#EF4444"]
+      },
+      {
+        "id": "impact",
+        "title": "Impact Spread",
+        "type": "bar",
+        "dataKey": "impact",
+        "filterKey": "impact",
+        "minWidth": 280,
+        "colors": ["#10B981","#F59E0B","#F97316","#EF4444"]
+      },
+      {
+        "id": "owner",
+        "title": "Risks by Owner",
+        "type": "horizontal-bar",
+        "dataKey": "owner",
+        "filterKey": "owner",
+        "minWidth": 320,
+        "maxRows": 8,
+        "colorScheme": "indigo"
+      },
+      {
+        "id": "kpi-total",
+        "title": "Total Risks",
+        "type": "kpi-card",
+        "dataKey": "status",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "⚠️", "colorTheme": "#6366f1", "subtitle": "All logged risks" }
+      },
+      {
+        "id": "kpi-critical",
+        "title": "Critical Risks",
+        "type": "kpi-card",
+        "dataKey": "riskScore",
+        "minWidth": 150,
+        "maxWidth": 190,
+        "kpi": { "aggregation": "count", "icon": "🔴", "colorTheme": "#ef4444", "subtitle": "Risk score: Critical" }
+      },
+      {
+        "id": "risk-matrix",
+        "title": "Risk Matrix (Likelihood × Impact)",
+        "type": "heatmap",
+        "dataKey": "likelihood",
+        "heatmapRowField": "likelihood",
+        "heatmapColField": "impact",
+        "minWidth": 300,
+        "maxWidth": 400
+      },
+      {
+        "id": "category-area",
+        "title": "Risk Categories Over Time",
+        "type": "stacked-area",
+        "dataKey": "category",
+        "stackByField": "category",
+        "timeField": "createdAt",
+        "timeGranularity": "month",
+        "minWidth": 320,
+        "colors": ["#818cf8","#34d399","#60a5fa","#fbbf24","#f87171","#a78bfa"]
+      },
+      {
+        "id": "risk-table",
+        "title": "Top Risk Items",
+        "type": "chart-table",
+        "dataKey": "riskScore",
+        "tableFields": ["id", "title", "riskScore", "likelihood", "impact", "status"],
+        "tableMaxRows": 6,
+        "minWidth": 420,
+        "maxWidth": 560
+      }
+    ]
+  },
+
+  "options": {
+    "status": [
+      { "value": "Open",       "label": "Open"       },
+      { "value": "Mitigating", "label": "Mitigating" },
+      { "value": "Mitigated",  "label": "Mitigated"  },
+      { "value": "Accepted",   "label": "Accepted"   },
+      { "value": "Closed",     "label": "Closed"     }
+    ],
+    "category": [
+      { "value": "Technical",  "label": "Technical"  },
+      { "value": "Resource",   "label": "Resource"   },
+      { "value": "Schedule",   "label": "Schedule"   },
+      { "value": "Security",   "label": "Security"   },
+      { "value": "Compliance", "label": "Compliance" },
+      { "value": "Vendor",     "label": "Vendor"     }
+    ],
+    "likelihood": [
+      { "value": "Low",      "label": "Low"      },
+      { "value": "Medium",   "label": "Medium"   },
+      { "value": "High",     "label": "High"     },
+      { "value": "Critical", "label": "Critical" }
+    ],
+    "impact": [
+      { "value": "Low",      "label": "Low"      },
+      { "value": "Medium",   "label": "Medium"   },
+      { "value": "High",     "label": "High"     },
+      { "value": "Critical", "label": "Critical" }
+    ],
+    "teamMembers": [
+      { "value": "Unassigned",           "label": "Unassigned"           },
+      { "value": "Rushabh Joshi",        "label": "Rushabh Joshi"        },
+      { "value": "Zinel Bhagdeo",        "label": "Zinel Bhagdeo"        },
+      { "value": "Shweta Tarate",        "label": "Shweta Tarate"        },
+      { "value": "Purvi Bhinde",         "label": "Purvi Bhinde"         },
+      { "value": "Piyush Sahu",          "label": "Piyush Sahu"          },
+      { "value": "Sakshi Alandkar",      "label": "Sakshi Alandkar"      },
+      { "value": "Ashish Kumar Chauhan", "label": "Ashish Kumar Chauhan" },
+      { "value": "Aman Gupta",           "label": "Aman Gupta"           },
+      { "value": "Khushi Bopche",        "label": "Khushi Bopche"        },
+      { "value": "Roshani Sahu",         "label": "Roshani Sahu"         },
+      { "value": "Bhushan Chaudhary",    "label": "Bhushan Chaudhary"    },
+      { "value": "Pankaj Patle",         "label": "Pankaj Patle"         },
+      { "value": "Megha Sharma",         "label": "Megha Sharma"         },
+      { "value": "Rahul Verma",          "label": "Rahul Verma"          },
+      { "value": "Siddharth Rao",        "label": "Siddharth Rao"        }
+    ]
+  },
+
+  "colorMaps": {
+    "status": {
+      "Open":       { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "Mitigating": { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Mitigated":  { "color": "#10B981", "bg": "#ECFDF5" },
+      "Accepted":   { "color": "#64748B", "bg": "#F8FAFC" },
+      "Closed":     { "color": "#6366F1", "bg": "#EEF2FF" }
+    },
+    "likelihood": {
+      "Low":      { "color": "#10B981", "bg": "#ECFDF5" },
+      "Medium":   { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "High":     { "color": "#F97316", "bg": "#FFF7ED" },
+      "Critical": { "color": "#EF4444", "bg": "#FEF2F2" }
+    },
+    "impact": {
+      "Low":      { "color": "#10B981", "bg": "#ECFDF5" },
+      "Medium":   { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "High":     { "color": "#F97316", "bg": "#FFF7ED" },
+      "Critical": { "color": "#EF4444", "bg": "#FEF2F2" }
+    },
+    "riskScore": {
+      "Critical": { "color": "#EF4444", "bg": "#FEF2F2" },
+      "High":     { "color": "#F97316", "bg": "#FFF7ED" },
+      "Medium":   { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Low":      { "color": "#10B981", "bg": "#ECFDF5" }
+    },
+    "category": {
+      "Technical":  { "color": "#6366F1", "bg": "#EEF2FF" },
+      "Resource":   { "color": "#3B82F6", "bg": "#EFF6FF" },
+      "Schedule":   { "color": "#F59E0B", "bg": "#FFFBEB" },
+      "Security":   { "color": "#EF4444", "bg": "#FEF2F2" },
+      "Compliance": { "color": "#8B5CF6", "bg": "#F5F3FF" },
+      "Vendor":     { "color": "#F97316", "bg": "#FFF7ED" }
+    }
+  }
+}
